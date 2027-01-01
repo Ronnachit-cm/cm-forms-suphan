@@ -168,7 +168,7 @@ async function saveEntry(e){e.savedAt=new Date().toISOString();entries[e.pid+'_'
 async function removeEntry(k){delete entries[k];if(db){await db.doc('entries/'+k).delete()}else LS.set('cm_entries',entries)}
 
 /* รหัสตรวจลิงก์ ต้องตรงกับ sig() ในฟอร์มผู้รับจ้าง (cm-forms/index.html) */
-const FORM_BASE='https://<ชื่อบัญชี GitHub>.github.io/<ชื่อ repo>/'; /* แก้เป็นลิงก์ GitHub Pages ของคุณ */
+const FORM_BASE='https://ronnachit-cm.github.io/cm-forms-suphan/';
 const sig=p=>{let h=2166136261;for(const c of 'cmr-link|'+p){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).padStart(7,'0').slice(-5)};
 const linkOf=id=>FORM_BASE+'?p='+id+'&k='+sig(id);
 function shareMsg(p){return 'รายงานประจำวัน\n'+p.name+' ('+p.contract+')\nกรอกทุกวันหลังเลิกงาน แล้วกดปุ่มเขียว "ส่ง LINE" ส่งเข้าแชทผู้ควบคุมงาน พร้อมรูปถ่ายหน้างาน\nลิงก์นี้ใช้ได้เฉพาะโครงการนี้\n'+linkOf(p.id)}
